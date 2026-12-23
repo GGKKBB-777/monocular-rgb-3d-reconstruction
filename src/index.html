@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单目三维重建 · 观测实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#142e3b;font:15px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1500px;margin:auto;padding:24px 4vw 70px}header,.row,.tools,.pair,.metric,.lower{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}small,.muted{color:#617883}small{font-size:13px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:.4px}h2{font-size:17px}a{color:#006e70;text-underline-offset:4px}select,button{font:inherit;color:inherit;border:1px solid #cbd6db;border-radius:6px;background:white;padding:6px 11px;cursor:pointer}select{font-weight:bold}button:hover{background:#deeff0}#choose{color:white;border-color:#116966;background:#116966;min-width:188px}header{border-bottom:1px solid #cfdadc;padding-bottom:18px}.metric{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 15px}.metric b{display:block;font-size:25px;font-weight:600}.metric div+div{border-left:1px solid #cbd6db;padding-left:18px}.pair{align-items:stretch;gap:2px}.pane{background:#101e2c;position:relative;flex:1;min-width:0;overflow:hidden}.pane:first-child{border-radius:10px 0 0 10px}.pane:last-child{border-radius:0 10px 10px 0}.tag{position:absolute;top:14px;left:18px;color:#dce7ed;pointer-events:none;font-size:14px}.tag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#80dac9;margin-right:9px}.pane:first-child .tag:before{background:#9cbbe5}canvas{width:100%;height:clamp(340px,44vh,580px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tools{padding:10px 0;gap:8px}.legend{font-size:13px;margin:4px 0 14px;min-height:22px}section{background:white;border:1px solid #dbe3e5;border-radius:10px;padding:18px;margin-top:14px}#msg{color:#9c381c}#notice{position:absolute;top:45%;width:100%;text-align:center;color:#ffcf92;pointer-events:none}.lower{align-items:stretch;display:grid;grid-template-columns:1.2fr 1fr}input[type=range]{accent-color:#167a79;width:100%}.shots{display:flex;gap:5px;margin:10px 0}.shots img{width:100%;display:block;border-radius:6px}.shots a{flex:1;min-width:0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;white-space:nowrap;padding:7px 9px;border-bottom:1px solid #e7eeef}td:first-child,th:first-child{text-align:left}th{color:#5b727c;font-size:13px;font-weight:500}tbody tr{cursor:pointer}tbody tr:hover,.sel{background:#e4f3ef}#chart{width:100%;max-height:215px}#details{line-height:1.9;font-size:14px}.scroll{overflow-x:auto}#list{margin-top:10px}#list td:nth-child(2){background-image:linear-gradient(to right,#c3ebe1 var(--pc),transparent var(--pc))}#links{margin-top:10px;display:flex;gap:15px;flex-wrap:wrap;font-size:14px}.scale{display:inline-block;width:100px;height:9px;background:linear-gradient(to right,#29cfb6,#f1d361,#f85648);border-radius:2px}label{cursor:pointer}input[type=checkbox]{accent-color:#186b6a}#view{margin-right:4px}
+@media(max-width:800px){main{padding:16px}.metric{grid-template-columns:repeat(3,1fr)}.metric b{font-size:18px}.metric div+div{padding-left:6px}.lower{grid-template-columns:1fr}canvas{height:310px}.tag{font-size:12px;left:8px}.tools{font-size:13px}h1{font-size:21px}}
+</style></head>
+<body><main>
+<header><div><small>单目纯 RGB　 /　 阶段 01 – 02　 /　 48 视图</small><h1>三维表面重建实验</h1></div>
+<div class="tools"><a href="#all">全部实验 ↓</a><select id="choose" aria-label="实验物品"></select></div></header>
+<div class="metric" id="stats"></div>
+<div class="pair"><div class="pane"><canvas id="left"></canvas><span class="tag" id="lt">真值 · 原始仿真模型</span></div><div class="pane"><canvas id="right"></canvas><span class="tag" id="rt">方案 A · 彩色网格</span><div id="notice"></div></div></div>
+<div class="row"><div class="tools"><select id="view" aria-label="显示模式"><option>彩色网格</option><option>表面误差</option><option>几何光照</option><option>稠密点云</option><option>稀疏点云</option></select>
+<button id="reset">复位</button><button id="front">正视</button><button id="top">俯视</button><label><input id="rig" type="checkbox">相机轨迹</label></div>
+<small>双窗同步　拖动旋转 · 滚轮缩放 · 右键平移</small></div>
+<div id="legend" class="legend"></div><p id="msg"></p>
+<div class="lower">
+<section><div class="row"><h2>采集图像与估计深度</h2><small id="frameLabel"></small></div>
+<div class="shots"><a id="rawFile"><img id="raw" alt="RGB 仿真原片"></a><a id="depthFile"><img id="depth" alt="重建网格投影的估计轴向深度"></a></div>
+<input id="frame" type="range" min="0" max="47" value="2" aria-label="帧编号"><div class="row"><small id="pose"></small><small>深度由近至远　红 → 蓝</small></div></section>
+<section><div class="row"><h2>容差与完整表面重建率</h2><small>横轴 mm · 纵轴 %</small></div>
+<svg id="chart" viewBox="0 0 440 184"></svg><div id="details"></div><div id="links"></div></section>
+</div>
+<section id="all"><div class="row"><h2>14 组独立实验</h2><a href="metrics.csv">下载指标 CSV</a></div>
+<p class="muted">点选任意行切换模型。完整率、准确率和 F1 均采用 1 mm 容差。空网格的距离与准确率无定义。</p>
+<div class="scroll"><table id="list"><thead><tr><th>物品</th><th>完整率</th><th>可观测率</th><th>准确率</th><th>F1</th><th>平均误差 mm</th><th>P95 mm</th><th>中心偏差 mm</th><th>RGB 误差</th><th>耗时 s</th></tr></thead><tbody></tbody></table></div></section>
+<section id="diag"><h2>补充诊断 · 局部对比度增强</h2><p class="muted">相同的 48 张照片，仅改变 RGB 预处理。单列展示，不替换上表的原始结果。</p><div class="scroll"><table><thead><tr><th>物品</th><th>完整率</th><th>可观测率</th><th>准确率</th><th>F1</th><th>平均误差 mm</th><th>P95 mm</th><th>中心偏差 mm</th><th>RGB 误差</th><th>耗时 s</th></tr></thead><tbody></tbody></table></div></section>
+<p class="legend muted">坐标与尺寸均以毫米计。左窗显示原始仿真网格与纹理。切换到「表面误差」时，左窗改用 50,000 个真值采样点标记覆盖情况。高光和透射组的颜色误差仍以漫反射底色为参照。缺失处未做几何补全。</p>
+</main>
+<script src="web/index.js"></script><script src="viewer.js?v=texture1"></script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "cases": 14,
+  "frames": 672,
+  "cam_max_abs_mm": 1.7053025658242404e-13,
+  "analytic_box_max_diff_mm": 3.552713678800501e-15,
+  "replay": {
+    "surface.ply": "f81a8969d895b1310c864721de1a9cccd7ee8a0976fdf98d547a3f4118baebde",
+    "points.ply": "9924b6c7941a99dd356555b0d26af7d6d7b3febd7754d883729d255b4e7c76d5",
+    "depth.npz": "d565b447ad5e25ee12eec423fe0f07485056fbb68f9f1b0a59da81e85047ebd4"
+  },
+  "numpy": "1.26.4",
+  "cv2": "4.10.0",
+  "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]"
+}
