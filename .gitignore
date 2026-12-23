@@ -1,0 +1,22 @@
+# Local environments, native builds and generated experiment data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.exe
+*.pdb
+*.log
+*.zip
+node_modules/
+build/
+inputs/
+results/
+truth/
+tests/gain_*/
+web/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
